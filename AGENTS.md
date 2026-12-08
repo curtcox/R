@@ -1,7 +1,7 @@
 # R Online
 
 Static GitHub Pages R editor at https://curtcox.github.io/R/. No build step or
-server-side execution. Keep the Fragment Kit migration on its own branch and PR; use the shared gated deploy workflow.
+server-side execution. Commit Fragment Kit pin changes directly on `main`; use the shared gated deploy workflow.
 The plan is todo/master_plan.md; update its implementation record when decisions change.
 
 ## Contracts
