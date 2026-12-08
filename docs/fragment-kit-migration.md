@@ -18,9 +18,9 @@ checks of source identity, CID/QR, offline reload, review and phone layout.
 
 ## Optional AI support
 
-R pins the published Fragment Kit 0.7.0, while keeping the 0.5.0 and 0.3.5 kit
-copies and the immutable 0.3.0 execution SDK/cache bytes. The unused 0.4.3 copy
-was removed. Kit Publish now loads the kit's vendored HashBin SDK 0.6.0; the
+R pins the published Fragment Kit 0.7.0, while keeping the 0.3.5 kit copy and
+the immutable 0.3.0 execution SDK/cache bytes. The unused 0.4.3 and 0.5.0 copies
+were removed. Kit Publish now loads the kit's vendored HashBin SDK 0.6.0; the
 opt-in services entry point (`src/connect/`) is not adopted.
 The AI host entry below is a remote URL and is not served from the removed copy. The R interpreter and its isolation
 remain app-owned. Ask supports paste handoff, user-connected providers,

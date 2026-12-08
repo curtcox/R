@@ -38,7 +38,7 @@
     "https://repo.r-wasm.org/bin/emscripten/contrib/4.6/yaml_2.3.12.tgz": "027e4bd87fcd16d0ba744dd41c51e2eb711c07d873f6050e65c8daf454d74f13"
   },
   "prefix": "ronline",
-  "version": "ronline-3bc75cbfe0480e3e",
+  "version": "ronline-6ea2e080baa7a6e5",
   "assets": [
     "LICENSE-graphvizonline",
     "LICENSE-svg-pan-zoom",
@@ -471,8 +471,8 @@
     "docs/256t-calls.md": "75c0504f2f90d279096849d2c95ab1e0a8434274124528d7174ad2f00f940304",
     "docs/ai.html": "de22f08704ff33ff25af95b7fdb1737aac5df9bd37cb5dd6b4b90c22e50bf467",
     "docs/ai.md": "b4a3262ffbb5857105813a9ad41739597c85856bcf0a66086f5ae1b2617d2353",
-    "docs/fragment-kit-migration.html": "8acbf28c42e2d073d4d0b2916e9a5e4db8f89a399e8edef122b81c58743b3cd6",
-    "docs/fragment-kit-migration.md": "0ed25d16af4362caa12b51f6156585f4be1a7727d61f5046983703cd3505ff08",
+    "docs/fragment-kit-migration.html": "32f59e0c5428f72bbb1f29c0a38e9c69f51a0d6d175b83702c098b3fc052b244",
+    "docs/fragment-kit-migration.md": "0150e33614c59b8f07e0e91978c77fa0fa3a7a2ee5449cb3e65191783a5ba173",
     "docs/graphics.html": "c43bd797c05b2beb5303aa905b6d3f560b6c37a81246f865815a84a331007a1f",
     "docs/graphics.md": "40a2241c349b931c956bdfb8030692724cc2d44085c07880f6b6cad57f7ff9be",
     "docs/index.html": "a5fc75251d472608e05da99bf240c5af466eb65cea320a8a96e4457b16c5e590",

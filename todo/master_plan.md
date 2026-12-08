@@ -545,8 +545,10 @@ only the immutable 0.5.0 wllama wasm pair (16.0 MB, 8.8 MB).
 
 Pinned the published Fragment Kit 0.7.0 (there is no published 0.6.0), vendored
 from the verified release archive and checked against its published manifest.
-The 0.5.0 copy stays vendored, as earlier rollouts kept the previous pin; its
-wllama wasm pair and the identical 0.7.0 pair are both in the size baseline.
+The 0.5.0 copy initially stayed vendored, as earlier rollouts kept the previous
+pin. It was then removed on 2026-12-08: nothing in the app, tests, tooling or
+offline manifest referenced it, and its wllama wasm pair (25 MB) duplicated the
+0.7.0 pair, which is now the only pair in the size baseline.
 Kit Publish now loads the kit's HashBin SDK 0.6.0 by default (R passes no
 `loadSDK`); the browser publish fixture routes both SDK 0.4.0 and 0.6.0. The
 opt-in services entry point and push worker are not adopted. The independent
