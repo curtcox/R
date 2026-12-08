@@ -1,8 +1,8 @@
 import { mountRAi } from './ai.mjs';
-import { handleAiCallback } from '../vendor/fragment-kit-v0.5.0/src/ai/index.js';
+import { handleAiCallback } from '../vendor/fragment-kit-v0.7.0/src/ai/index.js';
 let aiCallback=false,aiCallbackError;
 try {aiCallback=handleAiCallback();}catch(error){aiCallbackError=error;}
-import {LocalDrafts,RenderScheduler,HashBinPanel,compactShell,createShell,mountMobileTabs,createShareDialog,createQrDialog,openLibrary,createLibraryPanel} from '../vendor/fragment-kit-v0.5.0/src/index.js';
+import {LocalDrafts,RenderScheduler,HashBinPanel,compactShell,createShell,mountMobileTabs,createShareDialog,createQrDialog,openLibrary,createLibraryPanel} from '../vendor/fragment-kit-v0.7.0/src/index.js';
 import {config,type,urlState,HashBinDocuments,HashBinStore,LZString,loadExecutionSDK} from './fragment-config.mjs';
 Object.assign(globalThis,{HashBinDocuments,LZString}); // t256 verification and established URL inspection surface.
 /* Editor orchestration. R and all package execution stay in the worker. */

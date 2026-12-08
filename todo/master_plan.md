@@ -540,3 +540,14 @@ installs. The pre-push check covers every blob in the pushed commits. Existing
 oversized files form a ratchet in `scripts/file-size-baseline.json`. The
 unreferenced `vendor/fragment-kit-v0.4.3` copy (25 MB) was then removed, leaving
 only the immutable 0.5.0 wllama wasm pair (16.0 MB, 8.8 MB).
+
+### Fragment Kit 0.7.0 pin — 2026-12-07
+
+Pinned the published Fragment Kit 0.7.0 (there is no published 0.6.0), vendored
+from the verified release archive and checked against its published manifest.
+The 0.5.0 copy stays vendored, as earlier rollouts kept the previous pin; its
+wllama wasm pair and the identical 0.7.0 pair are both in the size baseline.
+Kit Publish now loads the kit's HashBin SDK 0.6.0 by default (R passes no
+`loadSDK`); the browser publish fixture routes both SDK 0.4.0 and 0.6.0. The
+opt-in services entry point and push worker are not adopted. The independent
+HashBin SDK 0.3.0 execution sandbox/cache pins are unchanged.
