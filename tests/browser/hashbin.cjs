@@ -4,7 +4,7 @@ module.exports=async function hashbin(browser,base){
  const context=await browser.newContext({serviceWorkers:'block'});
  await context.addCookies([{url:base,name:'ronline-test-client',value:'1'}]);
  await context.addInitScript(()=>Object.defineProperty(navigator,'deviceMemory',{value:2}));
- await context.route(/\/vendor\/hashbin-sdk-v0\.(?:4|6)\.0\.mjs$/,route=>route.fulfill({contentType:'text/javascript',body:fs.readFileSync(path.resolve(__dirname,'fixtures/hashbin-sdk.mjs'),'utf8')}));
+ await context.route(/\/vendor\/hashbin-sdk-v0\.(?:4|6|7)\.0\.mjs$/,route=>route.fulfill({contentType:'text/javascript',body:fs.readFileSync(path.resolve(__dirname,'fixtures/hashbin-sdk.mjs'),'utf8')}));
  const page=await context.newPage();page.setDefaultTimeout(20000);
  const ready=()=>page.waitForFunction(()=>!!globalThis.ROnline,null,{timeout:120000});
  try{

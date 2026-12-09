@@ -8,6 +8,14 @@
     "vendor/fragment-kit-v0.7.0/vendor/wllama-3.8.1/wllama.wasm": {
       "bytes": 8763949,
       "note": "Vendored Fragment Kit 0.7.0 wllama 3.8.1 runtime for optional in-browser AI; vendored bytes must not change."
+    },
+    "vendor/fragment-kit-v0.8.1/vendor/wllama-3.8.1/compat.wasm": {
+      "bytes": 16005007,
+      "note": "Vendored Fragment Kit 0.8.1 wllama 3.8.1 runtime for optional in-browser AI; vendored bytes must not change."
+    },
+    "vendor/fragment-kit-v0.8.1/vendor/wllama-3.8.1/wllama.wasm": {
+      "bytes": 8763949,
+      "note": "Vendored Fragment Kit 0.8.1 wllama 3.8.1 runtime for optional in-browser AI; vendored bytes must not change."
     }
   }
 }
