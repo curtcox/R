@@ -108,3 +108,35 @@ model caches separate from app/offline readiness. Run `npm run test:ai` along
 with shared contracts and all actual-engine checks. Paid live checks are manual,
 never CI. Record actual source, deployment and browser evidence in
 `todo/ai_acceptance.json`; keep unrun native Safari/GPU/provider checks explicit.
+
+## Ecosystem principles
+
+This repository is part of the 256t ecosystem and follows
+[PRINCIPLES.md](https://github.com/curtcox/Tools-for-pages-with-state-in-URL-fragments/blob/main/PRINCIPLES.md).
+Where these instructions and the principles disagree, the principles win unless a deviation below
+says otherwise. Do not add an undeclared deviation: if a task needs one, ask the owner, and record
+it here once approved (PRINCIPLES.md §13).
+
+### Deviations
+
+From the first audit against the default branch on 2026-12-09. Each entry is backed by evidence in
+this repository; rules not yet checked are listed separately. Remove an entry when it is fixed.
+
+- **§5.4 (fleet decision pending)** Opening a link runs the document's code in the sandbox unless the
+  link has `run=0`. This follows Fragment Kit's `run` default (`run: params.get('run') !== '0'` in
+  `core/url-state.js`), which conflicts with §5.4 as written. Plan: the owner decides once for the
+  whole fleet, either to make incoming links wait for an explicit Run or to amend §5.4 to allow
+  sandboxed auto-run.
+  AGENTS.md "Share source + stdin + autorun together." belongs to the same decision.
+- **§5.1, §5.2** `legacyWriter` writes new links with the document in the query (`?compressed=` or
+  `?doc=`) instead of the `#v1.` fragment. Plan: remove `legacyWriter`, since the fleet's 0.8.1
+  readers accept `#v1.` (docs/contracts.md "legacyWriter").
+- **§6.4, §12.1.1** `src/t256-bridge.js` hard-codes `['https://256t.us/','https://256t.org/']` with a
+  silent fallback (bytes are verified). `setServers` exists, but nothing calls it from config. The
+  file is also a private CID implementation, justified by webR's synchronous bridge. Plan: feed the
+  providers from config, and keep the private copy as a declared deviation.
+- **§12.1.1** Execution uses a private pinned `vendor/hashbin-sdk-v0.3.0.mjs`, not the kit's vendored
+  v0.4.0 sandbox. Plan: move to the kit's copy, or record why not.
+
+Not yet audited: §5.5 (the t256 bridge reads the whole response before checking its length), §6.2,
+§10.1 (webR/CRAN destinations), §11.
