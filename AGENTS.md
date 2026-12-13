@@ -3,6 +3,7 @@
 Static GitHub Pages R editor at https://curtcox.github.io/R/. No build step or
 server-side execution. Commit Fragment Kit pin changes directly on `main`; use the shared gated deploy workflow.
 The plan is todo/master_plan.md; update its implementation record when decisions change.
+The work list is TASKS.md (see "Work tracking").
 
 ## Contracts
 
@@ -109,6 +110,35 @@ with shared contracts and all actual-engine checks. Paid live checks are manual,
 never CI. Record actual source, deployment and browser evidence in
 `todo/ai_acceptance.json`; keep unrun native Safari/GPU/provider checks explicit.
 
+## Work tracking
+
+Work is tracked in [TASKS.md](TASKS.md), a
+[Tasklines](https://github.com/curtcox/todo/blob/v0.1.0/docs/formats/tasklines.md) list:
+the only record of what is done, in progress and left.
+Plans in `todo/` hold the design; their tasks link to them.
+Run the command line as `npx tasklines` (below as `tl`).
+Use it instead of editing the list by hand when it can make the change: its edits are read back and refused if anything else would change.
+
+1. At the start, `tl next --who claude` lists what you can do (a hook prints it).
+   `tl show REF` explains a task.
+2. Before working on a listed task, claim it: `tl start REF --who claude`. Commit
+   the claim on its own.
+3. Add a note for the next session only when there is something it needs:
+   `tl note REF "…"`, one line.
+4. Finish with evidence, in the commit with the work: `tl done REF --note "…"`.
+   Or give it back with a reason: `tl release REF --who claude --note "…"`. Name
+   the task's `^id` in the commit message.
+5. New work found along the way: `tl add "Title" [fields]`, with `after:` or
+   `needs:` if it waits on something. Don't start it unless asked.
+
+- Never tick a task assigned to someone else, or tagged `#external`; add a note
+  instead. Tasks needing secrets, dashboards, payment or legal decisions are
+  `who:curt`: prepare what can be prepared in code, then say what is left.
+- Never use `--force` to get past a refusal without saying why in a note.
+- Steps within one session stay in the session's own todo list, not here.
+- Never put secrets in the list. Name what is needed: `needs:"npm token"`.
+- CI runs `tl check --strict`, so the list must stay free of warnings.
+
 ## Ecosystem principles
 
 This repository is part of the 256t ecosystem and follows
@@ -124,13 +154,13 @@ this repository; rules not yet checked are listed separately. Remove an entry wh
 
 - **§5.1, §5.2** `legacyWriter` writes new links with the document in the query (`?compressed=` or
   `?doc=`) instead of the `#v1.` fragment. Plan: remove `legacyWriter`, since the fleet's 0.8.1
-  readers accept `#v1.` (docs/contracts.md "legacyWriter").
+  readers accept `#v1.` (docs/contracts.md "legacyWriter"). Task: `^legacy-writer`.
 - **§6.4, §12.1.1** `src/t256-bridge.js` hard-codes `['https://256t.us/','https://256t.org/']` with a
   silent fallback (bytes are verified). `setServers` exists, but nothing calls it from config. The
   file is also a private CID implementation, justified by webR's synchronous bridge. Plan: feed the
-  providers from config, and keep the private copy as a declared deviation.
+  providers from config, and keep the private copy as a declared deviation. Task: `^t256-providers`.
 - **§12.1.1** Execution uses a private pinned `vendor/hashbin-sdk-v0.3.0.mjs`, not the kit's vendored
-  v0.4.0 sandbox. Plan: move to the kit's copy, or record why not.
+  v0.4.0 sandbox. Plan: move to the kit's copy, or record why not. Task: `^sdk-sandbox`.
 
 Not yet audited: §5.5 (the t256 bridge reads the whole response before checking its length), §6.2,
-§10.1 (webR/CRAN destinations), §11.
+§10.1 (webR/CRAN destinations), §11. Task: `^audit-rest`.

@@ -324,6 +324,8 @@ without regenerating its preview.
 
 ## Phases
 
+Progress is tracked in [TASKS.md](../TASKS.md).
+
 Each phase ends with tests passing locally, a commit and push to `main`, and a check of the deploy run/live page.
 
 0. **Spike (decides S1 vs S2, graphics device).** Throwaway `spike/` page served locally: webR 0.6.0 inside
@@ -371,7 +373,7 @@ Each phase ends with tests passing locally, a commit and push to `main`, and a c
 | Shared `curtcox.github.io` origin | Opaque-origin sandbox, `ronline:` storage keys, `ronline-` cache prefix, hash-verified cache, confirm before replacing the stored program. |
 | HashBin not registered yet | Ships empty; loads still work; Save explains why; phase 10 adds the ID. |
 
-**Account setup steps only you can do:**
+**Account setup steps only you can do** (open ones are tracked in [TASKS.md](../TASKS.md)):
 
 1. **Enable GitHub Pages:** Settings → Pages → Source → GitHub Actions (after phase 1).
 2. **Register R Online on HashBin:** return URL `https://curtcox.github.io/R/`. Send me the client ID.
