@@ -1,8 +1,9 @@
 import { mountRAi } from './ai.mjs';
-import { handleAiCallback } from '../vendor/fragment-kit-v0.8.1/src/ai/index.js';
+import { handleAiCallback } from '../vendor/fragment-kit-v0.12.0/src/ai/index.js';
 let aiCallback=false,aiCallbackError;
 try {aiCallback=handleAiCallback();}catch(error){aiCallbackError=error;}
-import {LocalDrafts,RenderScheduler,HashBinPanel,compactShell,createShell,mountMobileTabs,createShareDialog,createQrDialog,openLibrary,createLibraryPanel} from '../vendor/fragment-kit-v0.8.1/src/index.js';
+import {LocalDrafts,RenderScheduler,HashBinPanel,compactShell,createShell,mountMobileTabs,createShareDialog,createQrDialog,openLibrary,createLibraryPanel,showFailure,recordStep} from '../vendor/fragment-kit-v0.12.0/src/index.js';
+import { mountPhoneToolbar } from './phone-toolbar.js';
 import {config,type,urlState,HashBinDocuments,HashBinStore,LZString,loadExecutionSDK} from './fragment-config.mjs';
 Object.assign(globalThis,{HashBinDocuments,LZString}); // t256 verification and established URL inspection surface.
 /* Editor orchestration. R and all package execution stay in the worker. */
@@ -11,6 +12,8 @@ if(aiCallback||aiCallbackError){document.getElementById("status").textContent=ai
 let ai=null,aiHoldRun=false;
 let navigationError=null;
 const $ = id => document.getElementById(id), status = text => { $('status').textContent = navigationError??text; };
+// For errors that may be a defect. The program's own errors go to its output and are never reported.
+const fail = (error, doing) => { showFailure($('status'), error, { doing }); };
 const storage = kind => { try { return window[kind]; } catch (_) { return undefined; } };
 const local = storage('localStorage'), session = storage('sessionStorage');
 let navigationRevision=0,qrSave=false;
@@ -59,9 +62,11 @@ const makeClient=()=>new RClient({ createWorker: RSandbox.factory(sdk), onMessag
     clearInterval(clock); $('stop').disabled = true; state(item.ok ? 'done' : 'error');
     const error = item.error && parseTraceback(item.error);
     if (error) { marker = error.line - 1; editor.session.setAnnotations([{ row: marker, column: error.column, text: error.message, type: 'error' }]); editor.session.addGutterDecoration(marker, 'error-line'); }
+    recordStep('ran the program', { finished: Boolean(item.ok), ms: Math.round(item.ms) || 0 });
     status(item.ok ? `Finished in ${(item.ms / 1000).toFixed(2)} s` : error ? `Error on line ${error.line}` : 'Error — see output');
   } else if (item.type === 'stopped' || item.type === 'fatal') {
-    clearInterval(clock); $('stop').disabled = true; state(item.type === 'fatal' ? 'error' : 'idle'); status(item.text || item.error);
+    clearInterval(clock); $('stop').disabled = true; state(item.type === 'fatal' ? 'error' : 'idle');
+    if (item.type === 'fatal') fail(new Error(item.text || item.error), 'Running the program'); else { recordStep('stopped the program'); status(item.text); }
     if (item.type === 'stopped' && item.text !== 'Stopped') output.add({ type: 'text', stream: 'stderr', text: '\n' + item.text + '\n' });
   } else if (item.type === 'warning') status(item.text);
   else if (item.type !== 'ready') output.add(item);
@@ -104,10 +109,11 @@ const qr=createQrDialog({config,urlState,onLoad:async outcome=>{
 $('share-open').onclick=()=>{shell.drawer.dialog.close();share.open();};
 $('qr-open').onclick=()=>{shell.drawer.dialog.close();qr.open(shareURL());};
 $('download-open').onclick = () => { $('download-svg').disabled = !output.current?.svg; $('download-png').disabled = !output.current; $('download-status').textContent = ''; $('download-dialog').showModal(); };
+for (const format of ['source', 'text', 'svg', 'png']) $('download-' + format).addEventListener('click', () => recordStep('downloaded', { format }));
 $('download-source').onclick = () => RExport.download(editor.getValue(), 'main.R');
 $('download-text').onclick = () => RExport.download(output.text, 'output.txt');
 $('download-svg').onclick = () => RExport.download(output.current.svg, 'drawing.svg', 'image/svg+xml');
-$('download-png').onclick = async () => { try { const item = output.current; const blob = item.png ? RExport.binary64(item.png, 'image/png') : item.svg ? await RExport.svgPNG(item.svg) : item.blob; RExport.download(blob, blob.type === 'image/jpeg' ? 'image.jpeg' : 'image.png'); } catch (error) { $('download-status').textContent = 'Image download failed: ' + error.message; } };
+$('download-png').onclick = async () => { try { const item = output.current; const blob = item.png ? RExport.binary64(item.png, 'image/png') : item.svg ? await RExport.svgPNG(item.svg) : item.blob; RExport.download(blob, blob.type === 'image/jpeg' ? 'image.jpeg' : 'image.png'); } catch (error) { showFailure($('download-status'), error, { doing: 'Downloading the image' }); } };
 const store=new HashBinStore({legacyStorage:session});
 let libraryPanel=null;
 const panel=new HashBinPanel({store,urlState,container:$('more'),getSnapshot:snapshot,getFingerprint:fingerprint,
@@ -120,7 +126,7 @@ const panel=new HashBinPanel({store,urlState,container:$('more'),getSnapshot:sna
     if(qrSave){qrSave=false;panel.dialog.close();qr.open(link);}}
 });
 panel.dialog.addEventListener('close',()=>{qrSave=false;});
-const library=await openLibrary({config,type}).catch(error=>{status(error.message);return null;});
+const library=await openLibrary({config,type}).catch(error=>{fail(error,'Opening the library');return null;});
 if(library)libraryPanel=createLibraryPanel({library,store,urlState,getSnapshot:snapshot,getFingerprint:fingerprint,container:document.querySelector('.toolbar'),drafts,
   onLoad:value=>{ai?.cancel();navigationRevision++;panel.cancelLoad();scheduler.cancel();if(client.busy)client.stop();output.clear();clearAnnotation();state('idle');apply(value);history.replaceState(null,'',links().href);status('Library revision loaded — press Run (Ctrl+Enter).');}});
 function edited() {
@@ -147,6 +153,7 @@ async function openURL() {
   state('idle');
   try {
     const parsed = urlState.parse(location.href);
+    recordStep('opened a program', { from: parsed.kind });
     aiHoldRun=false;runSuppressed = new URL(location.href).searchParams.get('run') === '0';
     if (parsed?.kind === 'publish') {
       // Edits made while the return was verified win over it. Detached
@@ -162,10 +169,12 @@ async function openURL() {
       apply(doc); void libraryPanel?.opened(doc,{record:false});
       if(parsed.kind==='example')history.replaceState(null,'',links().href);
     }
-    if (parsed?.kind === 'cid') { $('hashbin-cid').value = parsed.cid; await panel.load(parsed.cid);if(ownRevision===navigationRevision&&panel.status.textContent!=='Loaded from HashBin.'){navigationError=panel.status.textContent;status(navigationError);} }
+    if (parsed?.kind === 'cid') { $('hashbin-cid').value = parsed.cid; await panel.load(parsed.cid);// The panel offers the report beside its own message; the first node is the message alone.
+      const message=panel.status.firstChild?.textContent??'';
+      if(ownRevision===navigationRevision&&message!=='Loaded from HashBin.'){navigationError=message;status(navigationError);} }
     else if ($('autorun').checked && !runSuppressed) run('auto');
     else status('Ready — press Run (Ctrl+Enter)');
-  } catch (error) {if(ownRevision===navigationRevision){navigationError=error.message;state('error');status(error.message);}}finally{document.body.dataset.ready='true';}
+  } catch (error) {if(ownRevision===navigationRevision){navigationError=error.message;state('error');fail(error,'Opening the link');}}finally{document.body.dataset.ready='true';}
 }
 store.retireLegacyTokens().catch(() => { /* Retried on the next load. */ });
 // Pasting a saved fragment into the current tab uses the same URL resolution as startup.
@@ -175,6 +184,9 @@ ai=await mountRAi({config,type,urlState:{...urlState,commit:(doc,options)=>urlSt
 }});
 window.addEventListener('pagehide',()=>{clearInterval(clock);scheduler.cancel();client.dispose();ai?.cancel();ai?.ai.disconnect();});
 window.addEventListener('pageshow',event=>{if(event.persisted){client=makeClient();if(globalThis.ROnline)ROnline.client=client;$('stop').disabled=true;state(navigationError?'error':'idle');status('Ready — press Run (Ctrl+Enter).');}});
+// The view tabs do this too, so the button waits in More and the header stays one row in wider fonts.
+shell.drawer.body.querySelector('#fk-chrome-toggle').after($('hide-editor'));
+mountPhoneToolbar({ header: shell.header, toolbar: document.querySelector('.toolbar'), menu: shell.drawer.body, keep: '.fk-tabs, #run, #stop' });
 await openURL();
 // A small public inspection surface is useful for accessibility tools and integration tests.
 globalThis.ROnline = { editor, client, output, snapshot, run, selectTab, ai };

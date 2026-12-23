@@ -48,7 +48,7 @@ test('redirect saves restore source and input after approval or cancellation', a
   const store = new HashBinStore({clientId:'id',transactionStorage,loadSDK:async()=>({HashBinClient:class { publish(){ return Promise.resolve({redirected:true}); } async handlePublishCallback(){ if (outcome !== 'approve') throw Object.assign(new Error('access_denied'),{clientState:{snapshot}}); return {cid:fullCID(payload),clientState:{snapshot}}; } }})});
   await store.init(); assert.equal(await store.published('#'+cid('print(1)')),null); assert.equal(S.parse('https://example.com/#hashbin_publish=s&cid=x').kind,'publish');
   await store.publish(payload,snapshot); assert.deepEqual(await store.published('#hashbin_publish=s&cid=x'),{cid:fullCID(payload),snapshot});
-  await store.publish(payload,snapshot); outcome = 'cancel'; assert.deepEqual(await store.published('#hashbin_publish=s&error=access_denied'),{error:'The save was cancelled on HashBin.',snapshot}); assert.equal(transactionStorage.data.size,0);
+  await store.publish(payload,snapshot); outcome = 'cancel'; assert.deepEqual(await store.published('#hashbin_publish=s&error=access_denied'),{error:'The save was cancelled on HashBin.',expected:true,snapshot}); assert.equal(transactionStorage.data.size,0);
 });
 test('tokens left by the earlier OAuth flow are revoked server-side before they are cleared', async () => {
   const storage = memory(); let loaded = 0, revoked = 0;
