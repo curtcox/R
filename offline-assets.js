@@ -38,7 +38,7 @@
     "https://repo.r-wasm.org/bin/emscripten/contrib/4.6/yaml_2.3.12.tgz": "027e4bd87fcd16d0ba744dd41c51e2eb711c07d873f6050e65c8daf454d74f13"
   },
   "prefix": "ronline",
-  "version": "ronline-27d3cb1a9b838a73",
+  "version": "ronline-4b6132b9c3b53223",
   "assets": [
     "LICENSE-graphvizonline",
     "LICENSE-svg-pan-zoom",
@@ -535,8 +535,8 @@
     "docs/256t-calls.md": "75c0504f2f90d279096849d2c95ab1e0a8434274124528d7174ad2f00f940304",
     "docs/ai.html": "de22f08704ff33ff25af95b7fdb1737aac5df9bd37cb5dd6b4b90c22e50bf467",
     "docs/ai.md": "b4a3262ffbb5857105813a9ad41739597c85856bcf0a66086f5ae1b2617d2353",
-    "docs/fragment-kit-migration.html": "32f59e0c5428f72bbb1f29c0a38e9c69f51a0d6d175b83702c098b3fc052b244",
-    "docs/fragment-kit-migration.md": "0150e33614c59b8f07e0e91978c77fa0fa3a7a2ee5449cb3e65191783a5ba173",
+    "docs/fragment-kit-migration.html": "9629499389eb41cb6d8044c79f7b76eb3ea790ddb1f58bcb04ae68add053ad0b",
+    "docs/fragment-kit-migration.md": "23e3ada8553f402ed896497f05de459b722d30ad125b92ae70beb523270ddb5b",
     "docs/graphics.html": "c43bd797c05b2beb5303aa905b6d3f560b6c37a81246f865815a84a331007a1f",
     "docs/graphics.md": "40a2241c349b931c956bdfb8030692724cc2d44085c07880f6b6cad57f7ff9be",
     "docs/index.html": "9d9ead6868364be7652ee3f38a3a81542183e9fb195f59ab5733e6dd5da2a5f9",
@@ -586,7 +586,7 @@
     "examples/vectors.R": "d3608c323710ecfcd846a7a6e4bd4b55ff99bed8211ef26009ed88163c8f9f83",
     "examples/welcome.R": "faeaab590ad4877ecdf24501d2bf3ce3a57e422c3fd33fe3c07cd1c1ead641f4",
     "examples/word-count.R": "6f939d6389be7f7a339191fd24cabf3a054a7f4ebb5a3fac0400aa336a4bc2a6",
-    "fragment-kit.config.json": "eb7b689f109056a88d6aac617cd2de3154b0fb2e731266e8b03c0ac67f87cac4",
+    "fragment-kit.config.json": "75dc457de6773e5397f75c0b06b260835e3370bcb15f86681fc50587d2394a56",
     "gallery.html": "d14cfbe56ee3d10eefaeae361a6c96c3ad2a7bd0fa7d77b6c2629c67f4f51d19",
     "gallery/covers/256t-combined.png": "d354f30c3cf0a275a5382fc7e05727300bcadb7d30a0bf60a04175fbe948b43e",
     "gallery/covers/256t-function.png": "f1e46c00d72187f8751ee89ee209e3ed2307708421f07c6989000e2be6fc8910",

@@ -19,7 +19,7 @@ const root=path.resolve(__dirname,'../..'),pin=path.join(root,'vendor/fragment-k
   await page.getByRole('button',{name:'AI settings',exact:true}).click();
   for(const period of ['total','day','month'])await page.getByLabel(period+' spending cap',{exact:true}).fill('.01');
   await page.getByRole('button',{name:'Set spending caps',exact:true}).click();await page.locator('#ai-settings .fk-close').click();
-  await page.getByLabel('Sample chooser model',{exact:true}).selectOption('openai:gpt-4.1-mini-2025-04-14');await page.getByLabel('What do you want to make?',{exact:true}).fill('print a greeting');await page.getByLabel('Allow sending sample metadata',{exact:true}).check();await page.getByRole('button',{name:'Find a starting point',exact:true}).click();
+  await page.getByLabel('Sample chooser model',{exact:true}).selectOption('openai:gpt-6-luna');await page.getByLabel('What do you want to make?',{exact:true}).fill('print a greeting');await page.getByLabel('Allow sending sample metadata',{exact:true}).check();await page.getByRole('button',{name:'Find a starting point',exact:true}).click();
   await page.locator('.fk-ai-panel a').first().waitFor();assert.match(await page.locator('.fk-ai-panel [role="status"]').innerText(),/Model suggestions/);assert.equal(await page.locator('#search').count(),1);assert.equal(await page.locator('#tag').count(),1);assert.deepEqual(violations,[]);console.log(engine+': canonical gallery host choice passed its real CSP; no paid calls');
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

@@ -27,7 +27,7 @@ remain app-owned. Ask supports paste handoff, user-connected providers,
 review, rejection, refinement, undo and local comparison. Gallery metadata
 suggestions supplement ordinary text and tag search.
 
-The exact canonical origin uses `https://ai.hashbin.page/v0.4.3/`, separately
+The exact canonical origin uses `https://ai.hashbin.page/r-v0.4.3-2026-12/`, separately
 allowlisted for R only. Python keeps its 0.4.0 host entry and Python-only policy.
 GitHub recovery uses direct mode; unknown deployments use paste only. Keys stay
 in host-origin memory/storage or direct-mode memory and never in editor storage.
