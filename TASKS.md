@@ -29,7 +29,8 @@ deploy. Phases 1–9 are recorded in its "Implementation record — 2026-10-28".
 - [x] CI and hardening: three-browser matrix, full gallery run, accessibility pass, CSP and sandbox review ^ci-hardening done:2026-10-28
 - [ ] HashBin client ID: meta tag, `npm run offline`, live save test ^hashbin-client-id
   The meta tag is empty on purpose: loading and compressed sharing work without it, and Save explains why.
-  - [ ] Register R Online on HashBin with return URL `https://curtcox.github.io/R/`, and give the public client ID ^register-hashbin needs:ops who:curt #external
+  - [x] Register R Online on HashBin with return URL `https://curtcox.github.io/R/`, and give the public client ID ^register-hashbin needs:ops who:curt #external done:2026-12-31
+    Owner 2026-12-31 (asked in session): tick it. HashBin /api/publish/app confirms app_d38327d1-7d1a-40c0-925c-8b3deea6e51e for https://r.hashbin.page/, the canonical address; github.io is not registered.
 
 ## Ecosystem principles
 
