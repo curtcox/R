@@ -37,8 +37,9 @@ deploy. Phases 1–9 are recorded in its "Implementation record — 2026-10-28".
 One task per declared deviation's plan (AGENTS.md, "Deviations"). When a task is done, remove
 its deviation from AGENTS.md in the same commit.
 
-- [ ] Remove `legacyWriter`, so new links carry the document in the `#v1.` fragment ^legacy-writer
+- [x] Remove `legacyWriter`, so new links carry the document in the `#v1.` fragment ^legacy-writer done:2027-01-01
   §5.1, §5.2. It writes `?compressed=` or `?doc=` today; the fleet's 0.8.1 readers accept `#v1.` (docs/contracts.md "legacyWriter").
+  Done: Done 2026-12-31: new links carry the document in the `#v1.` fragment; `?compressed=`, `?doc=` and plain-fragment links still load, with tests. The AGENTS.md deviation is removed.
 - [ ] Feed `src/t256-bridge.js`'s providers from config through `setServers`, and keep the private CID copy as a declared deviation ^t256-providers
   §6.4, §12.1.1. It hard-codes `https://256t.us/` and `https://256t.org/` with a silent fallback.
 - [ ] Run R in the kit's vendored sandbox instead of the private `vendor/hashbin-sdk-v0.3.0.mjs`, or record why not ^sdk-sandbox
