@@ -9,11 +9,13 @@ const RSandbox = {
     ]).then(([core,adapter,worker,runtime,t256,files,sha,bridge,packageIndex])=>`${core}\n;\n${adapter}\n;\n(function(module,exports){${sha}})();\n;${bridge}\n;${worker}\n;\nRWorker.boot(${JSON.stringify({runtime,t256,packageIndex})},${files});`);
     this.text.catch(()=>this.text=null);return this.text;
   },
-  factory(sdk,{base=new URL('src/',location.href).href}={}) {
+  factory(sdk,{base=new URL('src/',location.href).href,servers=[]}={}) {
     return ()=>{
+      const source=this.source().then(text=>`${text}\nT256Bridge.setServers(${JSON.stringify(servers)});`);
+      source.catch(()=>{}); // The SDK reports it once the frame has loaded.
       const downloads=new AbortController();
       const fetchRuntime=(input,options={})=>RAssets.fetch(input,{...options,signal:downloads.signal});
-      const sandbox=sdk.createSandbox({source:this.source(),base,proxy:[WEBR_URL,PACKAGE_URL],fetch:fetchRuntime});
+      const sandbox=sdk.createSandbox({source,base,proxy:[WEBR_URL,PACKAGE_URL],fetch:fetchRuntime});
       const handle={frame:sandbox.frame,onmessage:null,onerror:null,terminate:()=>{downloads.abort();sandbox.terminate();},postMessage:data=>sandbox.postMessage({...data,t256:Object.fromEntries(sharedT256)})};
       let verified=Promise.resolve();
       sandbox.onmessage=event=>{

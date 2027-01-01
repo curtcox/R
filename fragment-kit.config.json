@@ -8,6 +8,9 @@
   "docs": "docs/",
   "gallery": "gallery.html",
   "documentType": "r",
+  "contentFallbacks": [
+    "https://256t.org/"
+  ],
   "sandboxBootstrapHash": "sha256-IMEqdP+AkCKdxhM3X7mQM4pV/chykJXPvdtndD+XeH8=",
   "ai": {
     "deployments": {

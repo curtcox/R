@@ -172,10 +172,9 @@ it here once approved (PRINCIPLES.md §13).
 From the first audit against the default branch on 2026-12-09. Each entry is backed by evidence in
 this repository; rules not yet checked are listed separately. Remove an entry when it is fixed.
 
-- **§6.4, §12.1.1** `src/t256-bridge.js` hard-codes `['https://256t.us/','https://256t.org/']` with a
-  silent fallback (bytes are verified). `setServers` exists, but nothing calls it from config. The
-  file is also a private CID implementation, justified by webR's synchronous bridge. Plan: feed the
-  providers from config, and keep the private copy as a declared deviation. Task: `^t256-providers`.
+- **§12.1.1** `src/t256-bridge.js` is a private CID implementation: webR's R bridge is synchronous, so it
+  cannot use the kit's asynchronous one. It reads the servers in `fragment-kit.config.json`
+  (`hashbin.contentBase`, then `contentFallbacks`) in that order and checks every read.
 - **§12.1.1** Execution uses a private pinned `vendor/hashbin-sdk-v0.3.0.mjs`, not the kit's vendored
   v0.4.0 sandbox. Plan: move to the kit's copy, or record why not. Task: `^sdk-sandbox`.
 

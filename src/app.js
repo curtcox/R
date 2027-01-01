@@ -4,7 +4,7 @@ let aiCallback=false,aiCallbackError;
 try {aiCallback=handleAiCallback();}catch(error){aiCallbackError=error;}
 import {LocalDrafts,RenderScheduler,HashBinPanel,compactShell,createShell,mountMobileTabs,createShareDialog,createQrDialog,openLibrary,createLibraryPanel,showFailure,recordStep} from '../vendor/fragment-kit-v0.12.1/src/index.js';
 import { mountPhoneToolbar } from './phone-toolbar.js';
-import {config,type,urlState,HashBinDocuments,HashBinStore,LZString,loadExecutionSDK} from './fragment-config.mjs';
+import {config,contentServers,type,urlState,HashBinDocuments,HashBinStore,LZString,loadExecutionSDK} from './fragment-config.mjs';
 Object.assign(globalThis,{HashBinDocuments,LZString}); // t256 verification and established URL inspection surface.
 /* Editor orchestration. R and all package execution stay in the worker. */
 (async () => {
@@ -51,7 +51,7 @@ function clearAnnotation() {
 function state(name) { document.body.dataset.state = name; }
 // Programs, including ones from links, run in HashBin's opaque-origin sandbox.
 const sdk=await loadExecutionSDK();
-const makeClient=()=>new RClient({ createWorker: RSandbox.factory(sdk), onMessage(item) {
+const makeClient=()=>new RClient({ createWorker: RSandbox.factory(sdk,{servers:contentServers(config)}), onMessage(item) {
   if (item.type === 'queued') { clearInterval(clock); output.clear(); clearAnnotation(); status(item.text); state('running'); $('stop').disabled = false; }
   else if (item.type === 'status') status(item.text);
   else if (item.type === 'completions') attachedNames = item.names;

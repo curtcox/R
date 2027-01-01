@@ -3,6 +3,7 @@
 `t256` is available in every program. A CID identifies exact UTF-8 text. Small
 texts of at most 64 bytes are encoded directly in the CID; larger texts use a
 six-byte length and SHA-512 digest and are fetched from 256t.us, then 256t.org.
+(A fork sets these in `fragment-kit.config.json`: `hashbin.contentBase`, then `contentFallbacks`.)
 Every remote result is verified before R receives it, and each result is fetched
 at most once per page. Verified text is shared with replacement workers after Stop.
 

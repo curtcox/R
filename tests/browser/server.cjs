@@ -16,7 +16,7 @@ function createServer(){
  function served(file,url){
   let data=fs.readFileSync(file);
   if(/\.(js|mjs|html|json)$/.test(file)&&!file.includes('node_modules')&&!file.includes('/vendor/'))data=Buffer.from(data.toString().replaceAll(CDN,base+'/__webr__/').replaceAll(REPO,base+'/__packages__/'));
-  if(path.basename(file)==='t256-bridge.js')data=Buffer.from(data.toString().replace('https://256t.us/',base+'/__256t__/'));
+  if(path.basename(file)==='fragment-config.mjs')data=Buffer.from(data.toString().replace('[hashbin.contentBase,',`['${base}/__256t__/',`));
   if(path.extname(file)==='.html')data=Buffer.from(data.toString().replace("connect-src 'self' https:","connect-src 'self' https: "+base));
   if(path.basename(file)==='index.html'&&url?.searchParams.has('hashbin-test'))data=Buffer.from(data.toString().replace(/name="hashbin-client-id" content="[^"]*"/,'name="hashbin-client-id" content="test-client"'));
   if(path.basename(file)==='hashbin.js'&&url?.searchParams.has('fixture'))data=Buffer.from(data.toString());
