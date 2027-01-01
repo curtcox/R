@@ -38,7 +38,7 @@
     "https://repo.r-wasm.org/bin/emscripten/contrib/4.6/yaml_2.3.12.tgz": "027e4bd87fcd16d0ba744dd41c51e2eb711c07d873f6050e65c8daf454d74f13"
   },
   "prefix": "ronline",
-  "version": "ronline-4b6132b9c3b53223",
+  "version": "ronline-3f0722316aa70055",
   "assets": [
     "LICENSE-graphvizonline",
     "LICENSE-svg-pan-zoom",
@@ -676,7 +676,7 @@
     "src/docs.css": "ff5bfa82630fcf392717db29cbaf49a9b2583b79f23415e7cf973b883b9efe95",
     "src/examples.js": "5ce72160a44d36a05cef3d899f5ae6105f526ef2d376c62c17a8a309bbd8812c",
     "src/export.js": "1d3ec34b2d5a0eea9e9cb6f2056ca2eff750a1af76f29155629983e633ac6ec7",
-    "src/fragment-config.mjs": "12063a9346d29b17c8f22d3a49e6d95ec85802b96a9c756537bf06132adb696b",
+    "src/fragment-config.mjs": "f0a61481d3462d60b5abf78a1dfe6f3a298c62b4dbb4d3a6f1f39f10a1f48249",
     "src/gallery-packages.dcf": "8a61b673a3c57ae16fe5e9aacaadc3311d18abc9f7d21b1ded4f1dccdb94771d",
     "src/gallery.css": "7b2db986ef1ff226aa4c90ddafb4be1897620a6e3ca921da509e257ecb317335",
     "src/gallery.js": "ff2e02d7f45ec5c04b92ccc484add94667efbeb7963f58b56cf57e38b2607a3e",

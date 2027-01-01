@@ -172,9 +172,6 @@ it here once approved (PRINCIPLES.md §13).
 From the first audit against the default branch on 2026-12-09. Each entry is backed by evidence in
 this repository; rules not yet checked are listed separately. Remove an entry when it is fixed.
 
-- **§5.1, §5.2** `legacyWriter` writes new links with the document in the query (`?compressed=` or
-  `?doc=`) instead of the `#v1.` fragment. Plan: remove `legacyWriter`, since the fleet's 0.8.1
-  readers accept `#v1.` (docs/contracts.md "legacyWriter"). Task: `^legacy-writer`.
 - **§6.4, §12.1.1** `src/t256-bridge.js` hard-codes `['https://256t.us/','https://256t.org/']` with a
   silent fallback (bytes are verified). `setServers` exists, but nothing calls it from config. The
   file is also a private CID implementation, justified by webR's synchronous bridge. Plan: feed the

@@ -7,11 +7,7 @@ export const type = { type:'r',settingsKeys:[],fileName:'program.json',contentTy
     return {src:value.src,r:{stdin:value.r?.stdin??'',autorun:value.r?.autorun!==false}};
   },isDefault:doc=>!doc.r.stdin&&doc.r.autorun
 };
-export const legacyWriter=(doc,{url,run,view,compress,documents})=>{
-  url.searchParams.set(type.isDefault(doc)?'compressed':'doc',compress(type.isDefault(doc)?doc.src:documents.serialize(doc)));
-  if(run===false)url.searchParams.set('run','0');if(view)url.searchParams.set('view',view);return url.href;
-};
-export const urlState=kit.createUrlState({config,type,legacyWriter});
+export const urlState=kit.createUrlState({config,type});
 export const HashBinDocuments={...urlState.documents,MAX_BYTES:config.maxBytes,link:urlState.link,
   ...Object.fromEntries(['bytes','encode64','decode64','isCID','cidLength','verify'].map(key=>[key,kit[key]])),cid:value=>kit.cid(value,config.allowedHosts)};
 export class HashBinStore extends kit.HashBinStore {constructor(options={}){super({config,type,...options});}}

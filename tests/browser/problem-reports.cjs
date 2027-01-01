@@ -3,7 +3,7 @@ const { chromium, firefox, webkit } = require('playwright');
 const assert = require('node:assert/strict');
 const KIT = '../../vendor/fragment-kit-v0.12.1';
 const base = process.env.FRAGMENT_KIT_BASE_URL || process.argv[2] || 'http://127.0.0.1:8000/', engine = process.env.BROWSER || 'chromium';
-const PLANTED = ['planted_name', 'planted words typed in', 'plantedoutput', 'sk-planted1234567890abcdef', 'someone@planted.example', 'compressed=', 'doc='];
+const PLANTED = ['planted_name', 'planted words typed in', 'plantedoutput', 'sk-planted1234567890abcdef', 'someone@planted.example', 'compressed=', 'doc=', '#v1.'];
 const [NAME, TYPED, PRINTED, KEY, EMAIL] = PLANTED;
 
 (async () => {
@@ -23,7 +23,7 @@ const [NAME, TYPED, PRINTED, KEY, EMAIL] = PLANTED;
       [`# ${EMAIL}\ncat("${PRINTED}")\n${NAME} <- readline()\nstop(${NAME})\n`, TYPED + '\n' + KEY + '\n']);
     await page.click('#run'); await status('Error'); assert.match(await page.locator('#output').innerText(), /plantedoutput/);
     assert.equal(await page.locator('#status .fk-report-error').count(), 0, "the program's own error is not offered as a defect");
-    await page.waitForFunction(() => /[?&]doc=/.test(location.search));
+    await page.waitForFunction(() => location.hash.startsWith('#v1.'));
     // A defect the app shows, which repeats the program, its input and a key.
     await page.evaluate(([name, typed, key]) => ROnline.client.onMessage({ type: 'fatal', error: `Lost "${name}" and ${typed} with api_key=${key}` }), [NAME, TYPED, KEY]);
     await status('Lost'); await page.locator('.fk-status-summary .fk-report-error').click();

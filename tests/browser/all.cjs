@@ -32,7 +32,7 @@ const name=process.env.BROWSER||'chromium';
   assert.equal(await page.locator('#output iframe').count(),2);assert.equal(await page.locator('#output iframe').first().getAttribute('sandbox'),'');assert.equal(await page.evaluate(()=>globalThis.hacked),undefined);
   await run('plot(1:3)');await page.locator('#output .figure-canvas').waitFor();await page.locator('#download-open').click();const download=page.waitForEvent('download');await page.locator('#download-png').click();assert.equal((await download).suggestedFilename(),'image.png');await page.locator('[data-close="download-dialog"]').click();
   console.log(name+': sharing, QR and registered Publish review');
-  await run('cat(readline())','shared\n');await page.locator('#share-open').click();const link=await page.locator('#share-link').inputValue();assert.match(link,/doc=/);
+  await run('cat(readline())','shared\n');await page.locator('#share-open').click();const link=await page.locator('#share-link').inputValue();assert.match(link,/#v1\./);
   await page.locator('#share-run').uncheck();assert.match(await page.locator('#share-link').inputValue(),/run=0/);await page.locator('#share-dialog .fk-close').click();
   await page.locator('#qr-open').click();assert.equal(await page.locator('#qr-code svg').count(),1);await page.locator('#qr-dialog .fk-close').click();
   await page.locator('#more-toggle').click();await page.locator('#hashbin-save').click();await page.locator('#hashbin-confirm:enabled').waitFor();assert.match(await page.locator('#hashbin-message').innerText(),/exact price/);await page.locator('#hashbin-dialog .fk-close').click();await page.locator('#fk-more-drawer .fk-close').click();

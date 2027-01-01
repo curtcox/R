@@ -7,8 +7,11 @@ for(const entry of corpus.cases)test('R production adapter: '+entry.label,async(
  if(entry.kind==='cid'){assert.equal(intent.cid,entry.cid);assert.equal((await new HashBinStore({fetchSource:async()=>new Response(corpus.example.source)}).load(intent.cid)).src,corpus.example.source);}
  if(entry.kind==='example')assert.equal(intent.id,entry.id);
 });
-test('R reads v1 while writing legacy source/input links',()=>{
- const {createUrlState}=require('../vendor/fragment-kit-v0.12.1/src/index.js');const doc={src:'cat(readline())',r:{stdin:'Ada\n',autorun:false}};
- const modern=createUrlState({config,type}).build(doc).href;assert.deepEqual(urlState.parse(modern).doc,doc);
- const legacy=urlState.build(doc,{url:config.recoveryOrigin,run:false});assert.equal(new URL(legacy.href).hash,'');assert.deepEqual(urlState.parse(legacy.href).doc,doc);assert.equal(urlState.parse(legacy.href).run,false);
+test('R writes the document in the #v1. fragment and still reads links with it in the query',()=>{
+ const {compress}=require('../vendor/fragment-kit-v0.12.1/src/index.js');const doc={src:'cat(readline())',r:{stdin:'Ada\n',autorun:false}};
+ const link=new URL(urlState.build(doc,{url:config.recoveryOrigin,run:false}).href);assert.match(link.hash,/^#v1\./);assert.equal(link.search,'?run=0');
+ assert.deepEqual(urlState.parse(link.href).doc,doc);assert.equal(urlState.parse(link.href).run,false);
+ const old=query=>urlState.parse(config.recoveryOrigin+'?'+new URLSearchParams(query));
+ assert.deepEqual(old({doc:compress(urlState.documents.serialize(doc)),run:'0'}).doc,doc);assert.equal(old({doc:compress(urlState.documents.serialize(doc)),run:'0'}).run,false);
+ assert.deepEqual(old({compressed:compress(doc.src)}).doc,type.normalize({src:doc.src}));
 });
