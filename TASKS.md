@@ -40,8 +40,9 @@ its deviation from AGENTS.md in the same commit.
 - [x] Remove `legacyWriter`, so new links carry the document in the `#v1.` fragment ^legacy-writer done:2027-01-01
   §5.1, §5.2. It writes `?compressed=` or `?doc=` today; the fleet's 0.8.1 readers accept `#v1.` (docs/contracts.md "legacyWriter").
   Done: Done 2026-12-31: new links carry the document in the `#v1.` fragment; `?compressed=`, `?doc=` and plain-fragment links still load, with tests. The AGENTS.md deviation is removed.
-- [ ] Feed `src/t256-bridge.js`'s providers from config through `setServers`, and keep the private CID copy as a declared deviation ^t256-providers
+- [x] Feed `src/t256-bridge.js`'s providers from config through `setServers`, and keep the private CID copy as a declared deviation ^t256-providers done:2027-01-01
   §6.4, §12.1.1. It hard-codes `https://256t.us/` and `https://256t.org/` with a silent fallback.
+  Done: Done 2026-12-31: the engine reads hashbin.contentBase, then contentFallbacks, from fragment-kit.config.json through setServers; with none set it refuses rather than using a built-in address. The private CID copy stays as a declared deviation in AGENTS.md. Tests: tests/t256.test.js and the browser suite.
 - [ ] Run R in the kit's vendored sandbox instead of the private `vendor/hashbin-sdk-v0.3.0.mjs`, or record why not ^sdk-sandbox
   §12.1.1.
 - [ ] Audit §5.5 (the t256 bridge reads the whole response before checking its length), §6.2, §10.1 (webR/CRAN destinations) and §11 ^audit-rest
